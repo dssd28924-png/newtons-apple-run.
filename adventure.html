@@ -186,6 +186,36 @@
 
   </main>
 
+<script>
+  function showGameError(message) {
+    const screen = document.getElementById("loadingScreen");
+
+    if (screen) {
+      screen.hidden = false;
+      screen.innerHTML = `
+        <h1>Game loading error</h1>
+        <p style="color:white;max-width:90%;overflow-wrap:anywhere">
+          ${String(message).replace(/[&<>"']/g, c => ({
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+          })[c])}
+        </p>
+      `;
+    }
+  }
+
+  window.addEventListener("error", event => {
+    showGameError(event.message || "Unknown JavaScript error");
+  });
+
+  window.addEventListener("unhandledrejection", event => {
+    showGameError(event.reason?.message || String(event.reason));
+  });
+</script>
+
   <script type="module" src="adventure.js"></script>
 
 </body>
