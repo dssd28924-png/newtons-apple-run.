@@ -22,11 +22,18 @@
     <p>Jump to collect apples. Collect 50 to discover the colours of light.</p>
     <button id="start">START ADVENTURE</button>
   </div>
-
   <div id="speech">Ready for adventure?</div>
   <button id="jump">JUMP ↑</button>
   <button id="restart" hidden>PLAY AGAIN</button>
 </div>
 <script src="script.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./service-worker.js")
+.catch(error => console.error("Service worker error:", error));
+});
+}
+  </script>
 </body>
 </html>
