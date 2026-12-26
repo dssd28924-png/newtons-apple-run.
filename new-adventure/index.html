@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="theme-color" content="#17251b">
+  <meta name="description"
+    content="Explore Newton's Scientific Adventure, a 3D science adventure.">
+
+  <title>Newton's Scientific Adventure</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #17251b;
+      font-family: Georgia, serif;
+      touch-action: none;
+    }
+
+    #game-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #17251b;
+    }
+
+    #renderCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      touch-action: none;
+    }
+
+    #loading-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      color: #f4e7c5;
+      background:
+        radial-gradient(ellipse at center,
+          #354b35 0%, #233627 55%, #17251b 100%);
+    }
+
+    #loading-screen h1 {
+      font-size: clamp(25px, 6vw, 42px);
+      letter-spacing: 1px;
+    }
+
+    #loading-screen p {
+      max-width: 420px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #d7d0b9;
+    }
+
+    #loading-status {
+      color: #d9b66d;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    #error-message {
+      display: none;
+      max-width: 520px;
+      padding: 14px;
+      border: 1px solid #b66c5b;
+      border-radius: 8px;
+      color: #ffe0d5;
+      background: #482d29;
+      font: 13px/1.5 Arial, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    #loading-screen.hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main id="game-screen">
+    <canvas
+      id="renderCanvas"
+      aria-label="Newton's Scientific Adventure 3D game">
+    </canvas>
+
+    <section id="loading-screen">
+      <h1>Newton's Scientific Adventure</h1>
+
+      <p>
+        A journey through discovery, mysteries
+        and the wonders of science.
+      </p>
+
+      <div id="loading-status">
+        Preparing the 3D adventure...
+      </div>
+
+      <div id="error-message" role="alert"></div>
+    </section>
+  </main>
+
+  <!-- Babylon.js 3D engine -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+
+  <!-- Main game program -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
