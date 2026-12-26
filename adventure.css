@@ -1,0 +1,717 @@
+
+/* =====================================
+   NEWTON'S SCIENTIFIC ADVENTURE
+   Main Game Styling
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --dark: #102c25;
+  --deep: #081c19;
+  --green: #1d6650;
+  --bright: #62e6a5;
+  --gold: #ffd477;
+  --white: #ffffff;
+  --muted: #c3d8d0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--white);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  overscroll-behavior: none;
+}
+
+button {
+  border: none;
+  outline: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* MAIN GAME */
+
+#game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at top, #285c48, transparent 65%),
+    linear-gradient(160deg, #173d32, #081c19);
+}
+
+/* 3D CANVAS */
+
+#gameCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  touch-action: none;
+}
+
+/* LOADING SCREEN */
+
+#loadingScreen {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, #245640, #081c19 75%);
+}
+
+#loadingScreen h1 {
+  max-width: 600px;
+  color: var(--gold);
+  font-size: clamp(23px, 5vw, 42px);
+  letter-spacing: 3px;
+  line-height: 1.25;
+}
+
+#loadingScreen p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.loading-bar {
+  width: min(300px, 75vw);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #ffffff25;
+}
+
+#loadingProgress {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #48d99a, #ffe08a);
+  transition: width 0.3s ease;
+}
+
+/* GENERAL SCREENS */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: auto;
+  background: linear-gradient(
+    135deg,
+    #071b18eF,
+    #102f27e8
+  );
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+/* WELCOME SCREEN */
+
+#welcomeScreen {
+  background:
+    radial-gradient(ellipse at 50% 30%, #286448aa, transparent 65%),
+    linear-gradient(145deg, #071b18ed, #102e25eF);
+}
+
+.welcome-card {
+  width: min(650px, 94vw);
+  padding: clamp(25px, 5vw, 55px);
+  text-align: center;
+  border: 1px solid #ffffff24;
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    #ffffff13,
+    #ffffff05
+  );
+  box-shadow: 0 25px 80px #0008;
+}
+
+.eyebrow {
+  margin-bottom: 17px;
+  color: var(--bright);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.welcome-card h1 {
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: clamp(30px, 7vw, 57px);
+  line-height: 1.12;
+  text-shadow: 0 5px 25px #0008;
+}
+
+.welcome-description {
+  max-width: 440px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  font-size: clamp(14px, 2.5vw, 17px);
+  line-height: 1.7;
+}
+
+.welcome-footer {
+  margin-top: 25px;
+  color: #ffffff80;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* MAIN BUTTONS */
+
+#newAdventureButton,
+#continueButton,
+.dialogue-card button {
+  min-width: 190px;
+  padding: 15px 25px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #51d995, #168b65);
+  color: #06271b;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 7px 25px #36d28a35;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#newAdventureButton:active,
+#continueButton:active,
+.dialogue-card button:active {
+  transform: scale(0.96);
+}
+
+#newAdventureButton:hover,
+#continueButton:hover,
+.dialogue-card button:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 9px 30px #36d28a55;
+}
+
+.secondary-button {
+  display: block;
+  min-width: 140px;
+  margin: 15px auto 0;
+  padding: 12px 22px;
+  border: 1px solid #ffffff35;
+  border-radius: 10px;
+  background: #ffffff0d;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* NEWTON'S GREETING */
+
+.dialogue-card {
+  width: min(480px, 92vw);
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #ffffff25;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #1b493a, #10271f);
+  box-shadow: 0 25px 80px #0009;
+}
+
+.newton-icon {
+  display: grid;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 17px;
+  place-items: center;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  background: #ffffff12;
+  font-size: 38px;
+}
+
+.dialogue-card h1,
+.dialogue-card h2 {
+  margin-bottom: 17px;
+  color: var(--gold);
+  font-size: clamp(23px, 5vw, 34px);
+}
+
+.dialogue-card p {
+  margin-bottom: 25px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* WORLD SELECTION */
+
+.world-panel {
+  width: min(850px, 96vw);
+  max-height: 92%;
+  padding: 24px;
+  overflow-y: auto;
+  border: 1px solid #ffffff25;
+  border-radius: 23px;
+  background: #102d25ee;
+  box-shadow: 0 20px 70px #0008;
+}
+
+.world-panel > h1 {
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: clamp(26px, 5vw, 38px);
+}
+
+.world-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.world-card {
+  position: relative;
+  display: flex;
+  min-height: 125px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #245c45, #173b30);
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.world-card:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.world-card:not(:disabled):hover {
+  border-color: var(--bright);
+}
+
+.world-number {
+  color: var(--bright);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.world-card strong {
+  color: var(--white);
+  font-size: 17px;
+}
+
+.world-card > span:nth-of-type(2) {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.world-status {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.world-card.locked {
+  opacity: 0.5;
+  background: #172b27;
+  cursor: not-allowed;
+}
+
+.world-card.locked .world-status {
+  color: #ffadad;
+}
+
+/* GAME HUD */
+
+#gameHUD {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.game-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  min-height: 70px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: linear-gradient(#071b18d9, #071b1800);
+}
+
+.game-header > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#currentWorld {
+  color: var(--bright);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#currentWorldName {
+  color: var(--white);
+  font-size: 16px;
+}
+
+.mission-box {
+  display: flex;
+  max-width: 42%;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 14px;
+  border: 1px solid #ffffff25;
+  border-radius: 10px;
+  background: #071b1880;
+}
+
+.mission-box span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.mission-box strong {
+  color: var(--white);
+  font-size: 12px;
+}
+
+#pauseButton {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  background: #102c25cc;
+  font-size: 20px;
+  pointer-events: auto;
+}
+
+#interactionMessage {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  width: max-content;
+  max-width: 80%;
+  padding: 10px 17px;
+  transform: translateX(-50%);
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  background: #071b18cc;
+  color: var(--gold);
+  font-size: 13px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#interactionMessage.visible {
+  opacity: 1;
+}
+
+/* TOUCH CONTROLS */
+
+#controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 18px 22px 22px;
+  pointer-events: none;
+}
+
+#joystickArea {
+  width: 125px;
+  height: 125px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#joystickBase {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff40;
+  border-radius: 50%;
+  background: #ffffff18;
+  box-shadow: inset 0 0 20px #0003;
+  touch-action: none;
+}
+
+#joystickKnob {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #ffffff65;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #75edb3, #168b65);
+  box-shadow: 0 5px 15px #0005;
+  pointer-events: none;
+}
+
+.right-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.control-button {
+  min-width: 65px;
+  min-height: 58px;
+  padding: 10px;
+  border: 1px solid #ffffff50;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #286b50e8, #102c25e8);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 18px #0005;
+  touch-action: none;
+}
+
+#jumpButton {
+  min-width: 75px;
+  min-height: 75px;
+  border-color: #ffe09a80;
+  background: linear-gradient(145deg, #e9b84e, #a96a20);
+  color: #271805;
+  border-radius: 50%;
+}
+
+.control-button:active {
+  transform: scale(0.93);
+  filter: brightness(1.2);
+}
+
+/* PAUSE AND MISSION SCREENS */
+
+#pauseScreen,
+#missionCompleteScreen {
+  z-index: 30;
+  background: #061b16c9;
+}
+
+#pauseScreen .dialogue-card,
+#missionCompleteScreen .dialogue-card {
+  border-color: #ffffff30;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 600px) {
+  .world-panel {
+    padding: 17px;
+  }
+
+  .world-list {
+    grid-template-columns: 1fr;
+  }
+
+  .world-card {
+    min-height: 105px;
+  }
+
+  .game-header {
+    padding: 9px 10px;
+  }
+
+  .mission-box {
+    max-width: 45%;
+    padding: 7px 9px;
+  }
+
+  .mission-box strong {
+    font-size: 10px;
+  }
+
+  #controls {
+    padding: 12px;
+  }
+
+  #joystickArea {
+    width: 100px;
+    height: 100px;
+  }
+
+  #joystickBase {
+    width: 88px;
+    height: 88px;
+  }
+
+  #joystickKnob {
+    width: 40px;
+    height: 40px;
+  }
+
+  .right-controls {
+    gap: 6px;
+  }
+
+  .control-button {
+    min-width: 55px;
+    min-height: 50px;
+    padding: 7px;
+    font-size: 9px;
+  }
+
+  #jumpButton {
+    min-width: 63px;
+    min-height: 63px;
+  }
+}
+
+/* LANDSCAPE PHONE LAYOUT */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .welcome-card {
+    padding: 18px 30px;
+  }
+
+  .welcome-card h1 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 10px;
+  }
+
+  .welcome-description {
+    margin-bottom: 15px;
+    font-size: 13px;
+  }
+
+  .welcome-footer {
+    margin-top: 12px;
+  }
+
+  .world-panel {
+    max-height: 96%;
+    padding: 14px 20px;
+  }
+
+  .world-panel > h1 {
+    margin-bottom: 10px;
+    font-size: 25px;
+  }
+
+  .world-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .world-card {
+    min-height: 90px;
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .world-card strong {
+    font-size: 13px;
+  }
+
+  .world-card > span:nth-of-type(2) {
+    font-size: 10px;
+  }
+
+  .world-card .world-number,
+  .world-card .world-status {
+    font-size: 8px;
+  }
+
+  .world-panel > .secondary-button {
+    margin-top: 9px;
+  }
+
+  #controls {
+    padding: 8px 18px;
+  }
+
+  #joystickArea {
+    width: 90px;
+    height: 90px;
+  }
+
+  #joystickBase {
+    width: 80px;
+    height: 80px;
+  }
+
+  .control-button {
+    min-height: 45px;
+  }
+
+  #jumpButton {
+    min-height: 58px;
+  }
+}
+
+/* REDUCE UNWANTED SELECTION */
+
+#game,
+#game * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+￼Enter
