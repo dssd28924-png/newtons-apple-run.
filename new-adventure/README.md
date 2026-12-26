@@ -1,2 +1,2 @@
-hereNewton's Scientific Adventure
+Newton's Scientific Adventure
 New 3D game project built with Babylon.js.
