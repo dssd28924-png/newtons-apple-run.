@@ -1,4 +1,4 @@
-hereconst canvas = document.getElementById("scene");
+const canvas = document.getElementById("scene");
 const ctx = canvas.getContext("2d");
 
 const scoreText = document.getElementById("score");
