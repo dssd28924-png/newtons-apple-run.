@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="theme-color" content="#102c25">
+  <title>Newton's Scientific Adventure</title>
+
+  <link rel="stylesheet" href="adventure.css">
+</head>
+
+<body>
+
+  <main id="game">
+
+    <!-- 3D GAME WORLD -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- LOADING SCREEN -->
+    <section id="loadingScreen">
+      <h1>NEWTON'S SCIENTIFIC ADVENTURE</h1>
+      <p>Preparing your world...</p>
+      <div class="loading-bar">
+        <div id="loadingProgress"></div>
+      </div>
+    </section>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcomeScreen" class="screen">
+      <div class="welcome-card">
+        <p class="eyebrow">A JOURNEY THROUGH SCIENCE</p>
+
+        <h1>Newton's<br>Scientific Adventure</h1>
+
+        <p class="welcome-description">
+          Explore mysterious worlds, solve scientific puzzles
+          and discover the wonders of science!
+        </p>
+
+        <button id="newAdventureButton">
+          START NEW ADVENTURE
+        </button>
+
+        <button id="continueButton" class="secondary-button" hidden>
+          CONTINUE ADVENTURE
+        </button>
+
+        <p class="welcome-footer">
+          Five worlds. Countless discoveries.
+        </p>
+      </div>
+    </section>
+
+    <!-- NEWTON'S GREETING -->
+    <section id="greetingScreen" class="screen" hidden>
+      <div class="dialogue-card">
+        <div class="newton-icon">🔬</div>
+        <h2>Sir Isaac Newton</h2>
+        <p id="greetingText">
+          Hello Abhishek! Welcome to my scientific adventure!
+        </p>
+        <button id="greetingContinueButton">
+          LET'S EXPLORE
+        </button>
+      </div>
+    </section>
+
+    <!-- WORLD SELECTION -->
+    <section id="worldScreen" class="screen" hidden>
+      <div class="world-panel">
+        <p class="eyebrow">CHOOSE YOUR ADVENTURE</p>
+        <h1>Explore the Worlds</h1>
+
+        <div class="world-list">
+
+          <button class="world-card" data-world="1">
+            <span class="world-number">WORLD 01</span>
+            <strong>The Orchard</strong>
+            <span>Discover gravity</span>
+            <span class="world-status">AVAILABLE</span>
+          </button>
+
+          <button class="world-card locked" data-world="2" disabled>
+            <span class="world-number">WORLD 02</span>
+            <strong>Gravity Kingdom</strong>
+            <span>Master the laws of motion</span>
+            <span class="world-status">LOCKED</span>
+          </button>
+
+          <button class="world-card locked" data-world="3" disabled>
+            <span class="world-number">WORLD 03</span>
+            <strong>The Lost Laboratory</strong>
+            <span>Discover scientific mysteries</span>
+            <span class="world-status">LOCKED</span>
+          </button>
+
+          <button class="world-card locked" data-world="4" disabled>
+            <span class="world-number">WORLD 04</span>
+            <strong>World of Light</strong>
+            <span>Explore the spectrum</span>
+            <span class="world-status">LOCKED</span>
+          </button>
+
+          <button class="world-card locked" data-world="5" disabled>
+            <span class="world-number">WORLD 05</span>
+            <strong>The Time Portal</strong>
+            <span>Travel through scientific history</span>
+            <span class="world-status">LOCKED</span>
+          </button>
+
+        </div>
+
+        <button id="backToWelcomeButton" class="secondary-button">
+          BACK
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME HUD -->
+    <section id="gameHUD" hidden>
+
+      <header class="game-header">
+        <div>
+          <span id="currentWorld">WORLD 01</span>
+          <strong id="currentWorldName">The Orchard</strong>
+        </div>
+
+        <div class="mission-box">
+          <span>MISSION</span>
+          <strong id="missionText">Explore the orchard</strong>
+        </div>
+
+        <button id="pauseButton">Ⅱ</button>
+      </header>
+
+      <div id="interactionMessage"></div>
+
+      <!-- TOUCH CONTROLS -->
+      <div id="controls">
+
+        <div id="joystickArea">
+          <div id="joystickBase">
+            <div id="joystickKnob"></div>
+          </div>
+        </div>
+
+        <div class="right-controls">
+          <button id="cameraButton" class="control-button">
+            CAMERA
+          </button>
+
+          <button id="jumpButton" class="control-button">
+            JUMP
+          </button>
+
+          <button id="interactButton" class="control-button">
+            INTERACT
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAUSE MENU -->
+    <section id="pauseScreen" class="screen" hidden>
+      <div class="dialogue-card">
+        <h1>Adventure Paused</h1>
+        <button id="resumeButton">RESUME</button>
+        <button id="worldMenuButton" class="secondary-button">
+          WORLD MENU
+        </button>
+      </div>
+    </section>
+
+    <!-- MISSION COMPLETE -->
+    <section id="missionCompleteScreen" class="screen" hidden>
+      <div class="dialogue-card">
+        <h1>Mission Complete!</h1>
+        <p id="missionRewardText">A new discovery awaits!</p>
+        <button id="nextMissionButton">CONTINUE</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="adventure.js"></script>
+
+</body>
+</html>
+￼Enter
