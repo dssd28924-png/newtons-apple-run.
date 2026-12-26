@@ -1091,15 +1091,17 @@ function startGameEngine() {
 
     animate();
 
-  } catch (error) {
+} catch (error) {
     console.error("Game initialisation failed:", error);
 
     loadingScreen.innerHTML = `
-      <h1>Unable to load the adventure</h1>
-      <p>Please check your internet connection and reload the page.</p>
-      <p style="font-size:12px">The 3D game engine could not initialise.</p>
+      <h1>Adventure loading error</h1>
+      <p style="color:white;overflow-wrap:anywhere">
+        ${String(error.stack || error.message || error)}
+      </p>
     `;
   }
+    
 }
 
 startGameEngine();
