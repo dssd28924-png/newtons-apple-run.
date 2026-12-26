@@ -1,4 +1,4 @@
-hereAssets for Newton's Scientific Adventure.
+Assets for Newton's Scientific Adventure.
 
 models - 3D characters and objects
 textures - Environment materials
