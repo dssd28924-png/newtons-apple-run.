@@ -1,0 +1,11 @@
+{
+  "name": "Newton's Apple Run",
+  "short_name": "Newton's Run",
+  "description": "An adventure with Sir Isaac Newton.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071d17",
+  "theme_color": "#123b2d",
+  "orientation": "portrait"
+}￼Enter
